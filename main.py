@@ -21,3 +21,37 @@ def hello ():
 @app.get("/products")
 def list_products():
     return products
+
+@app.get(("/product/{id}"))
+def get_product_by_id(id:int):
+    
+    for product in products:
+        if product.id == id:
+            return product
+
+    return "product not fouond"
+
+@app.post("/product")
+def add_product(product:Products):
+    
+    products.append(product)
+    return product
+
+@app.put("/product")
+def update_product(id:int,new_product:Products):
+    for i in range(len(products)):
+        if products[i].id == id:
+            products[i] = new_product
+            return "Product Updated Succefully"
+    
+    return "Product not found"
+    
+    
+@app.delete("/product")
+def delete_product(id:int):
+    for i in range(len(products)):
+        if products[i].id==id:
+            del products[i]
+            return "Product Deleted Success"
+    
+    return "Product is not found that meant to be Deleted"
