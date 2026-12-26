@@ -1,7 +1,19 @@
-from fastapi import FastAPI
+from fastapi import FastAPI , Depends
 from model import Products
+from database import session, engine
+import database_models
+from sqlalchemy.orm import Session
 
 app = FastAPI()
+
+database_models.Base.metadata.create_all(bind=engine)
+
+def get_db():
+    db = session()
+    try:
+        yield db
+    finally:
+        db.close()
 
 
 products = [
@@ -19,15 +31,16 @@ def hello ():
     return "This is first API from FastAPI"
 
 @app.get("/products")
-def list_products():
-    return products
+def list_products(db:Session = Depends(get_db)):
+    db_products = db.query(database_models.Product).all()
+    return db_products
 
 @app.get(("/product/{id}"))
-def get_product_by_id(id:int):
+def get_product_by_id(id:int, db:Session = Depends(get_db)):
     
-    for product in products:
-        if product.id == id:
-            return product
+    db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
+    if db_product:
+        return db_product
 
     return "product not fouond"
 
