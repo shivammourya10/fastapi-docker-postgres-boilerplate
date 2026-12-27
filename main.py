@@ -59,15 +59,17 @@ def update_product(id:int,new_product:Products,db:Session = Depends(get_db)):
          db_product.price = new_product.price
          db_product.quantity = new_product.quantity
          db.commit()
+         return "Product Updated Successfully"
      else:    
         return "Product not found"
     
     
 @app.delete("/product")
 def delete_product(id:int,db:Session = Depends(get_db)):
-    for i in range(len(products)):
-        if products[i].id==id:
-            del products[i]
-            return "Product Deleted Success"
-    
-    return "Product is not found that meant to be Deleted"
+    db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
+    if db_product:
+        db.delete(db_product)
+        db.commit()
+        return "Product Deleted Success"
+    else:
+        return "Product is not found that meant to be Deleted"
