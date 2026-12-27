@@ -13,7 +13,7 @@ A simple REST API for managing products using FastAPI, SQLAlchemy, and PostgreSQ
 
 - Python 3.9 or newer
 - Docker and Docker Compose
-- Python packages: `fastapi`, `uvicorn`, `sqlalchemy`, and `psycopg2`
+- Python dependencies listed in `requirements.txt`
 
 ## Setup
 
@@ -27,7 +27,7 @@ A simple REST API for managing products using FastAPI, SQLAlchemy, and PostgreSQ
 2. Install the required packages:
 
    ```bash
-   pip install fastapi uvicorn sqlalchemy psycopg2-binary
+   pip install -r requirements.txt
    ```
 
 3. Start PostgreSQL with Docker Compose:
